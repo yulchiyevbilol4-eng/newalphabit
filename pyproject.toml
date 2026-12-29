@@ -1,0 +1,11 @@
+[project]
+name = "konverteralifbo"
+version = "0.1.0"
+requires-python = ">=3.14"
+dependencies = [
+    "beautifulsoup4>=4.15.0",
+    "fastapi>=0.170.1",
+    "python-docx>=1.2.0",
+    "python-multipart>=0.0.37",
+    "uvicorn>=0.58.0",
+]

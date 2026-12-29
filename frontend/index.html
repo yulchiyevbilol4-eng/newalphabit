@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="uz" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AlifboKonvert — Yangi Özbek Alifbosi</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #06080f;
+      color: #f1f5f9;
+      overflow-x: hidden;
+    }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+
+    /* Ambient grid */
+    .bg-grid {
+      background-image:
+        linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+
+    /* Animated aurora orbs */
+    @keyframes floatSlow {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(30px, -25px) scale(1.08); }
+    }
+    @keyframes floatReverse {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(-25px, 30px) scale(1.05); }
+    }
+    .orb-1 { animation: floatSlow 14s ease-in-out infinite; }
+    .orb-2 { animation: floatReverse 18s ease-in-out infinite; }
+
+    /* Glass card */
+    .glass {
+      background: rgba(15, 23, 42, 0.58);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .glass-soft {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    /* Active segmented tab */
+    .tab-btn {
+      color: #94a3b8;
+      transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .tab-btn:hover { color: #f8fafc; }
+    .tab-active {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.22), rgba(129, 140, 248, 0.28));
+      color: #ffffff !important;
+      border: 1px solid rgba(125, 211, 252, 0.35);
+      box-shadow: 0 4px 20px rgba(56, 189, 248, 0.15);
+    }
+
+    /* Custom scrollbar */
+    textarea::-webkit-scrollbar { width: 6px; }
+    textarea::-webkit-scrollbar-track { background: transparent; }
+    textarea::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.25); border-radius: 9999px; }
+
+    /* Dropzone highlight */
+    .drop-active {
+      border-color: #38bdf8 !important;
+      background: rgba(56, 189, 248, 0.08) !important;
+      transform: scale(1.01);
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-grid relative flex flex-col items-center px-4 py-8 md:py-12">
+
+  <!-- Ambient Aurora Orbs -->
+  <div class="pointer-events-none fixed inset-0 overflow-hidden -z-10">
+    <div class="orb-1 absolute -top-32 -left-24 w-[480px] h-[480px] rounded-full bg-indigo-600/20 blur-[120px]"></div>
+    <div class="orb-2 absolute top-1/3 -right-28 w-[420px] h-[420px] rounded-full bg-cyan-500/15 blur-[120px]"></div>
+    <div class="orb-1 absolute -bottom-32 left-1/3 w-[400px] h-[400px] rounded-full bg-emerald-500/10 blur-[130px]"></div>
+  </div>
+
+  <div class="w-full max-w-5xl space-y-6">
+
+    <!-- Top Brand Header -->
+    <header class="glass rounded-3xl p-5 md:p-7 flex flex-col md:flex-row md:items-center justify-between gap-5 shadow-2xl">
+      <div class="flex items-center gap-4">
+        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-cyan-400 via-blue-500 to-indigo-600 p-[1px] shadow-lg shadow-cyan-500/20 shrink-0">
+          <div class="w-full h-full rounded-[15px] bg-slate-950/85 flex items-center justify-center font-extrabold text-xl tracking-tighter text-transparent bg-clip-text bg-gradient-to-br from-cyan-300 to-indigo-300">
+            ÖĞ
+          </div>
+        </div>
+        <div>
+          <div class="flex items-center gap-2.5 flex-wrap">
+            <h1 class="text-2xl md:text-3xl font-extrabold tracking-tight text-white">AlifboKonvert</h1>
+            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-cyan-500/15 text-cyan-300 border border-cyan-400/25">v2.0</span>
+          </div>
+          <p class="text-slate-400 text-sm mt-1">
+            Matn, HTML, <span class="text-slate-200 font-medium">.docx</span> va butun sayt arxivlarini (<span class="text-slate-200 font-medium">.zip</span>) yangi alifboga ötkaziş
+          </p>
+        </div>
+      </div>
+
+      <!-- Status + Live Rule Badges -->
+      <div class="flex flex-col items-start md:items-end gap-2.5">
+        <div id="apiBadge" class="flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-medium bg-slate-900/90 border border-white/10 text-slate-300">
+          <span id="apiDot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+          <span id="apiText">API tekşirilmoqda...</span>
+        </div>
+        <div class="flex items-center gap-1.5 flex-wrap text-[11px] mono text-slate-300">
+          <span class="px-2 py-0.5 rounded-md glass-soft">O'→<b class="text-cyan-300">Ö</b></span>
+          <span class="px-2 py-0.5 rounded-md glass-soft">G'→<b class="text-cyan-300">Ğ</b></span>
+          <span class="px-2 py-0.5 rounded-md glass-soft">Sh→<b class="text-indigo-300">Ş</b></span>
+          <span class="px-2 py-0.5 rounded-md glass-soft">Ch→<b class="text-indigo-300">Ç</b></span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Controls & Tabs Bar -->
+    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <!-- Segmented Tabs -->
+      <nav class="glass rounded-2xl p-1.5 flex flex-wrap gap-1 w-full lg:w-auto">
+        <button onclick="switchTab('text')" id="tabTextBtn" class="tab-btn tab-active flex-1 lg:flex-none px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border border-transparent flex items-center justify-center gap-2">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h10"/></svg>
+          Matn
+        </button>
+        <button onclick="switchTab('html')" id="tabHtmlBtn" class="tab-btn flex-1 lg:flex-none px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border border-transparent flex items-center justify-center gap-2">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
+          HTML
+        </button>
+        <button onclick="switchTab('files')" id="tabFilesBtn" class="tab-btn flex-1 lg:flex-none px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border border-transparent flex items-center justify-center gap-2">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+          DOCX / TXT
+        </button>
+        <button onclick="switchTab('zip')" id="tabZipBtn" class="tab-btn flex-1 lg:flex-none px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border border-transparent flex items-center justify-center gap-2">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"/></svg>
+          Sayt (ZIP)
+        </button>
+      </nav>
+
+      <!-- Settings Chips -->
+      <div class="glass rounded-2xl px-4 py-2.5 flex flex-wrap items-center justify-between lg:justify-end gap-4 text-xs font-medium text-slate-300">
+        <label class="flex items-center gap-2 cursor-pointer select-none hover:text-white transition">
+          <input type="checkbox" id="fixQuotes" checked class="accent-cyan-400 w-3.5 h-3.5 rounded" />
+          <span>«» → “”</span>
+        </label>
+        <label class="flex items-center gap-2 cursor-pointer select-none hover:text-white transition">
+          <input type="checkbox" id="fromCyrillic" class="accent-amber-400 w-3.5 h-3.5 rounded" />
+          <span>Kirill → Lotin</span>
+        </label>
+        <span class="h-3.5 w-px bg-white/10"></span>
+        <span id="statsLabel" class="mono text-cyan-300 font-semibold">0 belgi</span>
+        <button onclick="resetAll()" class="text-slate-400 hover:text-rose-300 transition" title="Tozalaş">
+          Tozalaş
+        </button>
+      </div>
+    </div>
+
+    <!-- Main Workspace Panel -->
+    <main class="glass rounded-3xl p-5 md:p-8 shadow-2xl">
+
+      <!-- TAB 1: TEXT -->
+      <section id="tabText" class="space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-lg font-bold text-white">Matnni yangi alifboga ögiriş</h2>
+          <button onclick="loadSampleText()" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-cyan-300 border border-white/10 transition">
+            Namuna matn
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-slate-400 px-1">
+              <span>Asl matn</span>
+              <span class="text-slate-500">Eski lotin / Kirill</span>
+            </div>
+            <textarea id="srcText" rows="10" placeholder="Matnni şu yerga yozing yoki taşlang..."
+              class="w-full p-4 rounded-2xl bg-slate-950/70 border border-white/10 text-slate-100 placeholder-slate-600 focus:outline-none focus:border-cyan-400/60 focus:ring-2 focus:ring-cyan-500/20 mono text-sm resize-y transition"></textarea>
+          </div>
+
+          <div class="space-y-2">
+            <div class="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-cyan-300 px-1">
+              <span>Yangi alifbo (Ö, Ğ, Ş, Ç)</span>
+              <button onclick="copyValue('dstText', this)" class="text-[11px] normal-case tracking-normal font-medium text-slate-300 hover:text-cyan-300 transition">
+                Nusxalaş
+              </button>
+            </div>
+            <textarea id="dstText" rows="10" readonly placeholder="Ögirilgan natija şu yerda paydo böladi..."
+              class="w-full p-4 rounded-2xl bg-slate-900/60 border border-cyan-500/20 text-cyan-50 placeholder-slate-600 focus:outline-none mono text-sm resize-y"></textarea>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+          <button onclick="convertInput()" id="convertTextBtn"
+            class="px-7 py-3 rounded-xl font-bold text-sm text-slate-950 bg-gradient-to-r from-cyan-400 via-sky-400 to-indigo-400 hover:brightness-110 active:scale-[0.98] shadow-lg shadow-cyan-500/25 transition">
+            Hozir ögiriş →
+          </button>
+
+          <button onclick="downloadText()" id="downloadBtn" hidden
+            class="px-5 py-2.5 rounded-xl font-semibold text-sm text-slate-200 bg-white/5 hover:bg-white/10 border border-white/10 transition flex items-center gap-2">
+            <svg class="w-4 h-4 text-cyan-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+            Yuklab oliş (.txt)
+          </button>
+        </div>
+      </section>
+
+      <!-- TAB 2: HTML -->
+      <section id="tabHtml" class="hidden space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-lg font-bold text-white">HTML kodni teglarga tegmay ögiriş</h2>
+          <button onclick="loadSampleHtml()" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-cyan-300 border border-white/10 transition">
+            Namuna HTML
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div class="space-y-2">
+            <span class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 px-1">Asl HTML kod</span>
+            <textarea id="srcHtml" rows="9" placeholder="<p>O‘zbekiston Respublikasi...</p>"
+              class="w-full p-4 rounded-2xl bg-slate-950/70 border border-white/10 text-slate-100 placeholder-slate-600 focus:outline-none focus:border-cyan-400/60 focus:ring-2 focus:ring-cyan-500/20 mono text-xs resize-y"></textarea>
+          </div>
+          <div class="space-y-2">
+            <div class="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-cyan-300 px-1">
+              <span>Ögirilgan HTML kod</span>
+              <button onclick="copyValue('dstHtml', this)" class="text-[11px] normal-case tracking-normal font-medium text-slate-300 hover:text-cyan-300 transition">
+                Nusxalaş
+              </button>
+            </div>
+            <textarea id="dstHtml" rows="9" readonly
+              class="w-full p-4 rounded-2xl bg-slate-900/60 border border-cyan-500/20 text-cyan-50 focus:outline-none mono text-xs resize-y"></textarea>
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-slate-950/60 border border-white/10 p-4 space-y-2">
+          <div class="flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            <span>Jonli köriş (Preview)</span>
+          </div>
+          <div id="htmlPreview" class="p-4 rounded-xl bg-white text-slate-900 text-sm space-y-2 min-h-[76px]">
+            <span class="text-slate-400 italic">HTML natija şu yerda render böladi...</span>
+          </div>
+        </div>
+
+        <div class="flex justify-end">
+          <button onclick="processHtml()"
+            class="px-7 py-3 rounded-xl font-bold text-sm text-slate-950 bg-gradient-to-r from-cyan-400 via-sky-400 to-indigo-400 hover:brightness-110 active:scale-[0.98] shadow-lg shadow-cyan-500/25 transition">
+            HTML ni ögiriş →
+          </button>
+        </div>
+      </section>
+
+      <!-- TAB 3: DOCX / TXT -->
+      <section id="tabFiles" class="hidden space-y-5">
+        <div id="fileDropZone" onclick="document.getElementById('fileInput').click()"
+          class="group p-10 md:p-14 rounded-3xl border-2 border-dashed border-white/15 hover:border-cyan-400/70 bg-slate-950/40 hover:bg-cyan-500/[0.04] transition-all text-center cursor-pointer">
+          <input type="file" id="fileInput" accept=".docx,.txt" class="hidden" onchange="handleFileUpload(event)" />
+          <div class="max-w-sm mx-auto space-y-3">
+            <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-cyan-500/20 to-blue-600/20 border border-cyan-400/30 text-cyan-300 flex items-center justify-center mx-auto group-hover:scale-105 transition">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/></svg>
+            </div>
+            <p class="text-base font-bold text-white">Hujjatni yuklang yoki şu yerga taşlang</p>
+            <p class="text-xs text-slate-400 leading-relaxed">
+              <span class="text-cyan-300 font-semibold">.docx</span> va <span class="text-cyan-300 font-semibold">.txt</span> fayllarning jadvallari va formatini buzmasdan yangi alifboga ögiradi.
+            </p>
+          </div>
+        </div>
+
+        <div id="fileStatusBox" hidden class="p-4 rounded-2xl text-sm flex flex-wrap items-center justify-between gap-3 border">
+          <span id="fileStatusText"></span>
+          <a id="fileDownloadLink" hidden class="px-4 py-1.5 rounded-lg bg-emerald-400 text-slate-950 font-bold text-xs hover:brightness-110 transition">Yuklab oliş</a>
+        </div>
+      </section>
+
+      <!-- TAB 4: WEBSITE ZIP -->
+      <section id="tabZip" class="hidden space-y-5">
+        <div id="zipDropZone" onclick="document.getElementById('zipInput').click()"
+          class="group p-10 md:p-14 rounded-3xl border-2 border-dashed border-indigo-400/25 hover:border-indigo-400/80 bg-indigo-950/20 hover:bg-indigo-500/[0.06] transition-all text-center cursor-pointer">
+          <input type="file" id="zipInput" accept=".zip" class="hidden" onchange="handleZipUpload(event)" />
+          <div class="max-w-md mx-auto space-y-3">
+            <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-indigo-500/25 to-purple-600/25 border border-indigo-400/35 text-indigo-300 flex items-center justify-center mx-auto group-hover:scale-105 transition">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"/></svg>
+            </div>
+            <p class="text-base font-bold text-white">Sayt arxivini yuklang (.zip)</p>
+            <p class="text-xs text-slate-400 leading-relaxed">
+              Arxiv içidagi barça <span class="text-indigo-300 mono">.html, .htm, .txt, .md, .csv, .docx</span> fayllarni ögiradi. CSS, JS va rasmlarga tegmaydi — natijani yana tayyor <span class="text-indigo-300 font-semibold">.zip</span> qilib qaytaradi.
+            </p>
+          </div>
+        </div>
+
+        <div id="zipStatusBox" hidden class="p-4 rounded-2xl text-sm flex flex-wrap items-center justify-between gap-3 border">
+          <span id="zipStatusText"></span>
+          <a id="zipDownloadLink" hidden class="px-4 py-1.5 rounded-lg bg-emerald-400 text-slate-950 font-bold text-xs hover:brightness-110 transition">ZIP ni yuklab oliş</a>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="flex flex-col sm:flex-row items-center justify-between gap-2 px-2 text-xs text-slate-500">
+      <span>AlifboKonvert — FastAPI Backend ulangan</span>
+      <span class="mono">API: http://127.0.0.1:8000</span>
+    </footer>
+
+  </div>
+
+  <script>
+    const API_BASE = "http://127.0.0.1:8000";
+
+    async function checkApiStatus() {
+      const dot = document.getElementById("apiDot");
+      const text = document.getElementById("apiText");
+      try {
+        const res = await fetch(`${API_BASE}/`);
+        if (res.ok) {
+          dot.className = "w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]";
+          text.innerText = "API ulandi (Online)";
+          return;
+        }
+      } catch (e) {}
+      dot.className = "w-2 h-2 rounded-full bg-rose-400";
+      text.innerText = "API öçiq (Offline rejim)";
+    }
+
+    const APOSTROPHES = /['‘’`ʻʼ]/;
+    function localConvert(text) {
+      if (!text) return "";
+      let res = text
+        .replace(new RegExp(`O${APOSTROPHES.source}`, "g"), "Ö")
+        .replace(new RegExp(`o${APOSTROPHES.source}`, "g"), "ö")
+        .replace(new RegExp(`G${APOSTROPHES.source}`, "g"), "Ğ")
+        .replace(new RegExp(`g${APOSTROPHES.source}`, "g"), "ğ")
+        .replace(/SH/g, "Ş").replace(/Sh/g, "Ş").replace(/sh/g, "ş")
+        .replace(/CH/g, "Ç").replace(/Ch/g, "Ç").replace(/ch/g, "ç");
+      if (document.getElementById("fixQuotes").checked) {
+        res = res.replace(/«/g, "“").replace(/»/g, "”");
+      }
+      return res;
+    }
+
+    function updateStats(text) {
+      document.getElementById("statsLabel").innerText = `${text.length.toLocaleString()} belgi`;
+      const btn = document.getElementById("downloadBtn");
+      text.length > 0 ? btn.removeAttribute("hidden") : btn.setAttribute("hidden", "");
+    }
+
+    function switchTab(tabName) {
+      ["text", "html", "files", "zip"].forEach((t) => {
+        const cap = t.charAt(0).toUpperCase() + t.slice(1);
+        document.getElementById(`tab${cap}`).classList.toggle("hidden", t !== tabName);
+        document.getElementById(`tab${cap}Btn`).classList.toggle("tab-active", t === tabName);
+      });
+    }
+
+    async function copyValue(id, btn) {
+      const val = document.getElementById(id).value;
+      if (!val) return;
+      await navigator.clipboard.writeText(val);
+      const old = btn.innerText;
+      btn.innerText = "Nusxalandi ✓";
+      setTimeout(() => (btn.innerText = old), 1400);
+    }
+
+    function loadSampleText() {
+      document.getElementById("srcText").value =
+        `O‘zbekiston Respublikasi Prezidentining Farmoni. «Shon-sharaf» muzeyi va G‘alaba bog‘i faoliyatini takomillashtirish chora-tadbirlari to‘g‘risida.`;
+      convertInput();
+    }
+
+    function loadSampleHtml() {
+      document.getElementById("srcHtml").value =
+        `<div class="article">\n  <h1 style="color: #1e3a8a; font-weight: 700;">G‘alaba bog‘i va Shon-sharaf</h1>\n  <p>O‘zbekiston Respublikasi bo‘ylab yangi bog‘lar barpo etiladi.</p>\n</div>`;
+      processHtml();
+    }
+
+    async function convertInput() {
+      const text = document.getElementById("srcText").value;
+      const fix_quotes = document.getElementById("fixQuotes").checked;
+      const from_cyrillic = document.getElementById("fromCyrillic").checked;
+      if (!text) return;
+      updateStats(text);
+      try {
+        const res = await fetch(`${API_BASE}/api/convert-text`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ text, from_cyrillic, fix_quotes })
+        });
+        if (!res.ok) throw new Error("API xato");
+        const data = await res.json();
+        document.getElementById("dstText").value = data.converted_text;
+      } catch (e) {
+        document.getElementById("dstText").value = localConvert(text);
+      }
+    }
+
+    function downloadText() {
+      const text = document.getElementById("dstText").value;
+      if (!text) return;
+      const blob = new Blob([text], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "yangi_alifbo_matn.txt";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    async function processHtml() {
+      const text = document.getElementById("srcHtml").value;
+      const fix_quotes = document.getElementById("fixQuotes").checked;
+      const from_cyrillic = document.getElementById("fromCyrillic").checked;
+      if (!text.trim()) return;
+      updateStats(text);
+      try {
+        const res = await fetch(`${API_BASE}/api/convert-html`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ text, from_cyrillic, fix_quotes })
+        });
+        if (!res.ok) throw new Error("API xato");
+        const data = await res.json();
+        document.getElementById("dstHtml").value = data.converted_html;
+        document.getElementById("htmlPreview").innerHTML = data.converted_html;
+      } catch (e) {
+        alert("HTML ögiriş uçun backend (uvicorn) işlab turişi kerak.");
+      }
+    }
+
+    async function handleFileUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const ext = file.name.toLowerCase().split(".").pop();
+      const endpoint = ext === "docx" ? "/api/convert-docx" : "/api/convert-txt";
+      await uploadToBackend(file, endpoint, "fileStatusBox", "fileStatusText", "fileDownloadLink");
+    }
+
+    async function handleZipUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      if (!file.name.toLowerCase().endsWith(".zip")) {
+        alert("Iltimos, faqat .zip fayl yuklang.");
+        return;
+      }
+      await uploadToBackend(file, "/api/convert-zip", "zipStatusBox", "zipStatusText", "zipDownloadLink");
+    }
+
+    async function uploadToBackend(file, endpoint, boxId, textId, linkId) {
+      const box = document.getElementById(boxId);
+      const statusText = document.getElementById(textId);
+      const link = document.getElementById(linkId);
+
+      box.removeAttribute("hidden");
+      box.className = "p-4 rounded-2xl text-sm flex flex-wrap items-center justify-between gap-3 border bg-sky-500/10 border-sky-400/30 text-sky-200";
+      statusText.innerText = `${file.name} qayta işlanmoqda...`;
+      link.setAttribute("hidden", "");
+
+      const formData = new FormData();
+      formData.append("file", file);
+      formData.append("from_cyrillic", document.getElementById("fromCyrillic").checked);
+      formData.append("fix_quotes", document.getElementById("fixQuotes").checked);
+
+      try {
+        const res = await fetch(`${API_BASE}${endpoint}`, {
+          method: "POST",
+          body: formData
+        });
+        if (!res.ok) {
+          const err = await res.json().catch(() => ({}));
+          throw new Error(err.detail || "Faylni ögirişda xatolik yuz berdi");
+        }
+
+        const blob = await res.blob();
+        const url = URL.createObjectURL(blob);
+        link.href = url;
+        link.download = `yangi_${file.name}`;
+        link.removeAttribute("hidden");
+
+        box.className = "p-4 rounded-2xl text-sm flex flex-wrap items-center justify-between gap-3 border bg-emerald-500/10 border-emerald-400/30 text-emerald-200";
+        statusText.innerText = `${file.name} — muvaffaqiyatli ögirildi!`;
+      } catch (e) {
+        box.className = "p-4 rounded-2xl text-sm flex flex-wrap items-center justify-between gap-3 border bg-rose-500/10 border-rose-400/30 text-rose-200";
+        statusText.innerText = `Xato: ${e.message}. Backend işlab turganini tekşiring.`;
+      }
+    }
+
+    function setupDropZone(zoneId, inputId, callback) {
+      const zone = document.getElementById(zoneId);
+      ["dragenter", "dragover"].forEach((ev) => {
+        zone.addEventListener(ev, (e) => {
+          e.preventDefault();
+          zone.classList.add("drop-active");
+        });
+      });
+      ["dragleave", "drop"].forEach((ev) => {
+        zone.addEventListener(ev, (e) => {
+          e.preventDefault();
+          zone.classList.remove("drop-active");
+        });
+      });
+      zone.addEventListener("drop", (e) => {
+        const files = e.dataTransfer.files;
+        if (files && files.length > 0) {
+          document.getElementById(inputId).files = files;
+          callback({ target: { files } });
+        }
+      });
+    }
+
+    function resetAll() {
+      document.getElementById("srcText").value = "";
+      document.getElementById("dstText").value = "";
+      document.getElementById("srcHtml").value = "";
+      document.getElementById("dstHtml").value = "";
+      document.getElementById("htmlPreview").innerHTML = '<span class="text-slate-400 italic">HTML natija şu yerda render böladi...</span>';
+      document.getElementById("fileStatusBox").setAttribute("hidden", "");
+      document.getElementById("fileInput").value = "";
+      document.getElementById("zipStatusBox").setAttribute("hidden", "");
+      document.getElementById("zipInput").value = "";
+      updateStats("");
+    }
+
+    setupDropZone("fileDropZone", "fileInput", handleFileUpload);
+    setupDropZone("zipDropZone", "zipInput", handleZipUpload);
+    checkApiStatus();
+    loadSampleText();
+  </script>
+</body>
+</html>
