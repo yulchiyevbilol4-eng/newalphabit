@@ -17,7 +17,6 @@
     }
     .mono { font-family: 'JetBrains Mono', monospace; }
 
-    /* Ambient grid */
     .bg-grid {
       background-image:
         linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px),
@@ -25,7 +24,6 @@
       background-size: 40px 40px;
     }
 
-    /* Animated aurora orbs */
     @keyframes floatSlow {
       0%, 100% { transform: translate(0, 0) scale(1); }
       50% { transform: translate(30px, -25px) scale(1.08); }
@@ -37,7 +35,6 @@
     .orb-1 { animation: floatSlow 14s ease-in-out infinite; }
     .orb-2 { animation: floatReverse 18s ease-in-out infinite; }
 
-    /* Glass card */
     .glass {
       background: rgba(15, 23, 42, 0.58);
       backdrop-filter: blur(22px);
@@ -50,7 +47,6 @@
       border: 1px solid rgba(255, 255, 255, 0.07);
     }
 
-    /* Active segmented tab */
     .tab-btn {
       color: #94a3b8;
       transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
@@ -63,12 +59,10 @@
       box-shadow: 0 4px 20px rgba(56, 189, 248, 0.15);
     }
 
-    /* Custom scrollbar */
     textarea::-webkit-scrollbar { width: 6px; }
     textarea::-webkit-scrollbar-track { background: transparent; }
     textarea::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.25); border-radius: 9999px; }
 
-    /* Dropzone highlight */
     .drop-active {
       border-color: #38bdf8 !important;
       background: rgba(56, 189, 248, 0.08) !important;
@@ -101,7 +95,7 @@
             <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-cyan-500/15 text-cyan-300 border border-cyan-400/25">v2.0</span>
           </div>
           <p class="text-slate-400 text-sm mt-1">
-            Matn, HTML, <span class="text-slate-200 font-medium">.docx</span> va butun sayt arxivlarini (<span class="text-slate-200 font-medium">.zip</span>) yangi alifboga ötkaziş
+            Matn, HTML, <span class="text-slate-200 font-medium">istalgan fayllar</span> va butun sayt arxivlarini (<span class="text-slate-200 font-medium">.zip</span>) yangi alifboga ötkaziş
           </p>
         </div>
       </div>
@@ -135,7 +129,7 @@
         </button>
         <button onclick="switchTab('files')" id="tabFilesBtn" class="tab-btn flex-1 lg:flex-none px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border border-transparent flex items-center justify-center gap-2">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-          DOCX / TXT
+          Fayllar
         </button>
         <button onclick="switchTab('zip')" id="tabZipBtn" class="tab-btn flex-1 lg:flex-none px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border border-transparent flex items-center justify-center gap-2">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"/></svg>
@@ -254,18 +248,18 @@
         </div>
       </section>
 
-      <!-- TAB 3: DOCX / TXT -->
+      <!-- TAB 3: UNIVERSAL FILES -->
       <section id="tabFiles" class="hidden space-y-5">
         <div id="fileDropZone" onclick="document.getElementById('fileInput').click()"
           class="group p-10 md:p-14 rounded-3xl border-2 border-dashed border-white/15 hover:border-cyan-400/70 bg-slate-950/40 hover:bg-cyan-500/[0.04] transition-all text-center cursor-pointer">
-          <input type="file" id="fileInput" accept=".docx,.txt" class="hidden" onchange="handleFileUpload(event)" />
-          <div class="max-w-sm mx-auto space-y-3">
+          <input type="file" id="fileInput" class="hidden" onchange="handleFileUpload(event)" />
+          <div class="max-w-md mx-auto space-y-3">
             <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-cyan-500/20 to-blue-600/20 border border-cyan-400/30 text-cyan-300 flex items-center justify-center mx-auto group-hover:scale-105 transition">
               <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/></svg>
             </div>
-            <p class="text-base font-bold text-white">Hujjatni yuklang yoki şu yerga taşlang</p>
+            <p class="text-base font-bold text-white">Istalgan faylni yuklang yoki şu yerga taşlang</p>
             <p class="text-xs text-slate-400 leading-relaxed">
-              <span class="text-cyan-300 font-semibold">.docx</span> va <span class="text-cyan-300 font-semibold">.txt</span> fayllarning jadvallari va formatini buzmasdan yangi alifboga ögiradi.
+              Barça formatlar qabul qilinadi: <span class="text-cyan-300 mono">.docx, .txt, .html, .json, .csv, .md, .xml, .sql, .srt, .zip</span> va h.k. Binar fayllar (rasm, audio, video) buzilmasdan qaytariladi.
             </p>
           </div>
         </div>
@@ -287,7 +281,7 @@
             </div>
             <p class="text-base font-bold text-white">Sayt arxivini yuklang (.zip)</p>
             <p class="text-xs text-slate-400 leading-relaxed">
-              Arxiv içidagi barça <span class="text-indigo-300 mono">.html, .htm, .txt, .md, .csv, .docx</span> fayllarni ögiradi. CSS, JS va rasmlarga tegmaydi — natijani yana tayyor <span class="text-indigo-300 font-semibold">.zip</span> qilib qaytaradi.
+              Arxiv içidagi barça matnli, <span class="text-indigo-300 mono">.html, .htm, .txt, .md, .csv, .docx</span> fayllarni ögiradi. Rasmlar va binar fayllarga tegmaydi — natijani yana tayyor <span class="text-indigo-300 font-semibold">.zip</span> qilib qaytaradi.
             </p>
           </div>
         </div>
@@ -302,20 +296,18 @@
 
     <!-- Footer -->
     <footer class="flex flex-col sm:flex-row items-center justify-between gap-2 px-2 text-xs text-slate-500">
-      <span>AlifboKonvert — FastAPI Backend ulangan</span>
-      <span class="mono">API: http://127.0.0.1:8000</span>
+      <span>AlifboKonvert v2.0 — FastAPI Backend ulangan</span>
+      <span id="apiFooter" class="mono">API: ...</span>
     </footer>
 
   </div>
 
   <script>
+    // Backend Render'ga joylangandan so'ng faqat shu qatorni o'zgartiring (oxirida "/" bo'lmasin):
+    // Masalan: const API_BASE = "https://alifbokonvert.onrender.com";
     const API_BASE = "http://127.0.0.1:8000";
 
-    async function checkApiStatus() {
-      const dot = document.getElementById("apiDot");
-      const text = document.getElementById("apiText");
-      try {
-        const res = await fetch(`${API_BASE}/`);
+    document.getElementById("apiFooter").innerText = `API: ${API_BASE}`;  async function checkApiStatus() { const dot = document.getElementById("apiDot"); const text = document.getElementById("apiText"); try { const res = await fetch(`${API_BASE}/`);
         if (res.ok) {
           dot.className = "w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]";
           text.innerText = "API ulandi (Online)";
@@ -326,16 +318,34 @@
       text.innerText = "API öçiq (Offline rejim)";
     }
 
+    const CYR_MAP = {
+      "А":"A","а":"a","Б":"B","б":"b","В":"V","в":"v","Г":"G","г":"g",
+      "Д":"D","д":"d","Е":"E","е":"e","Ё":"Yo","ё":"yo","Ж":"J","ж":"j",
+      "З":"Z","з":"z","И":"I","и":"i","Й":"Y","й":"y","К":"K","к":"k",
+      "Л":"L","л":"l","М":"M","м":"m","Н":"N","н":"n","О":"O","о":"o",
+      "П":"P","п":"p","Р":"R","р":"r","С":"S","с":"s","Т":"T","т":"t",
+      "У":"U","у":"u","Ф":"F","ф":"f","Х":"X","х":"x","Ц":"Ts","ц":"ts",
+      "Ч":"Ç","ч":"ç","Ш":"Ş","ш":"ş","Ъ":"’","ъ":"’","Ь":"","ь":"",
+      "Э":"E","э":"e","Ю":"Yu","ю":"yu","Я":"Ya","я":"ya",
+      "Ў":"Ö","ў":"ö","Қ":"Q","қ":"q","Ғ":"Ğ","ғ":"ğ","Ҳ":"H","ҳ":"h"
+    };
+
     const APOSTROPHES = /['‘’`ʻʼ]/;
     function localConvert(text) {
       if (!text) return "";
-      let res = text
-        .replace(new RegExp(`O${APOSTROPHES.source}`, "g"), "Ö")
-        .replace(new RegExp(`o${APOSTROPHES.source}`, "g"), "ö")
-        .replace(new RegExp(`G${APOSTROPHES.source}`, "g"), "Ğ")
-        .replace(new RegExp(`g${APOSTROPHES.source}`, "g"), "ğ")
-        .replace(/SH/g, "Ş").replace(/Sh/g, "Ş").replace(/sh/g, "ş")
-        .replace(/CH/g, "Ç").replace(/Ch/g, "Ç").replace(/ch/g, "ç");
+      let res = text;
+      if (document.getElementById("fromCyrillic").checked) {
+        res = res.replace(/(^|[\s\W])Е/g, "$1Ye").replace(/(^|[\s\W])е/g, "$1ye");
+        res = [...res].map((ch) => CYR_MAP[ch] ?? ch).join("");
+      } else {
+        res = res
+          .replace(new RegExp(`O${APOSTROPHES.source}`, "g"), "Ö")
+          .replace(new RegExp(`o${APOSTROPHES.source}`, "g"), "ö")
+          .replace(new RegExp(`G${APOSTROPHES.source}`, "g"), "Ğ")
+          .replace(new RegExp(`g${APOSTROPHES.source}`, "g"), "ğ")
+          .replace(/SH/g, "Ş").replace(/Sh/g, "Ş").replace(/sh/g, "ş")
+          .replace(/CH/g, "Ç").replace(/Ch/g, "Ç").replace(/ch/g, "ç");
+      }
       if (document.getElementById("fixQuotes").checked) {
         res = res.replace(/«/g, "“").replace(/»/g, "”");
       }
@@ -426,16 +436,15 @@
         document.getElementById("dstHtml").value = data.converted_html;
         document.getElementById("htmlPreview").innerHTML = data.converted_html;
       } catch (e) {
-        alert("HTML ögiriş uçun backend (uvicorn) işlab turişi kerak.");
+        alert("HTML ögiriş uçun backend API işlab turişi kerak.");
       }
     }
 
     async function handleFileUpload(event) {
       const file = event.target.files[0];
       if (!file) return;
-      const ext = file.name.toLowerCase().split(".").pop();
-      const endpoint = ext === "docx" ? "/api/convert-docx" : "/api/convert-txt";
-      await uploadToBackend(file, endpoint, "fileStatusBox", "fileStatusText", "fileDownloadLink");
+      await uploadToBackend(file, "/api/convert-any", "fileStatusBox", "fileStatusText", "fileDownloadLink");
+      event.target.value = "";
     }
 
     async function handleZipUpload(event) {
@@ -443,9 +452,11 @@
       if (!file) return;
       if (!file.name.toLowerCase().endsWith(".zip")) {
         alert("Iltimos, faqat .zip fayl yuklang.");
+        event.target.value = "";
         return;
       }
       await uploadToBackend(file, "/api/convert-zip", "zipStatusBox", "zipStatusText", "zipDownloadLink");
+      event.target.value = "";
     }
 
     async function uploadToBackend(file, endpoint, boxId, textId, linkId) {
@@ -519,14 +530,4 @@
       document.getElementById("fileStatusBox").setAttribute("hidden", "");
       document.getElementById("fileInput").value = "";
       document.getElementById("zipStatusBox").setAttribute("hidden", "");
-      document.getElementById("zipInput").value = "";
-      updateStats("");
-    }
-
-    setupDropZone("fileDropZone", "fileInput", handleFileUpload);
-    setupDropZone("zipDropZone", "zipInput", handleZipUpload);
-    checkApiStatus();
-    loadSampleText();
-  </script>
-</body>
-</html>
+      document.getElementById("zipInput)
