@@ -303,9 +303,7 @@
   </div>
 
   <script>
-    // Backend Render'ga joylangandan so'ng faqat shu qatorni o'zgartiring (oxirida "/" bo'lmasin):
-    // Masalan: const API_BASE = "https://alifbokonvert.onrender.com";
-    const API_BASE = "http://127.0.0.1:8000";
+    const API_BASE = "https://newalphabit-1.onrender.com";
 
     document.getElementById("apiFooter").innerText = `API: ${API_BASE}`;  async function checkApiStatus() { const dot = document.getElementById("apiDot"); const text = document.getElementById("apiText"); try { const res = await fetch(`${API_BASE}/`);
         if (res.ok) {
@@ -520,14 +518,3 @@
         }
       });
     }
-
-    function resetAll() {
-      document.getElementById("srcText").value = "";
-      document.getElementById("dstText").value = "";
-      document.getElementById("srcHtml").value = "";
-      document.getElementById("dstHtml").value = "";
-      document.getElementById("htmlPreview").innerHTML = '<span class="text-slate-400 italic">HTML natija şu yerda render böladi...</span>';
-      document.getElementById("fileStatusBox").setAttribute("hidden", "");
-      document.getElementById("fileInput").value = "";
-      document.getElementById("zipStatusBox").setAttribute("hidden", "");
-      document.getElementById("zipInput)
